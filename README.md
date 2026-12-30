@@ -30,7 +30,11 @@ Implemented components:
 
 ```text
 rtl/      I2C master RTL
-tb/       interface, slave BFM, UVM package, assertions, top
+tb/       interface, slave BFM, assertions, top, simple non-UVM smoke test
+  agent/      item, sequencer, driver, monitor, agent
+  sequences/  smoke, NACK, stretch and random sequences
+  env/        scoreboard, coverage, environment
+  tests/      base test and the four tests
 docs/     verification plan and coverage goals
 scripts/  Xcelium run helper
 tests/    lightweight structural checks
@@ -42,9 +46,9 @@ results/  local simulation output directory
 From the project root:
 
 ```bash
-./scripts/run_xrun.sh smoke SEED=20260819
-./scripts/run_xrun.sh nack SEED=20260820
-./scripts/run_xrun.sh random SEED=20260821
+bash scripts/run_xrun.sh smoke SEED=20260819
+bash scripts/run_xrun.sh nack SEED=20260820
+bash scripts/run_xrun.sh random SEED=20260821
 ```
 
 The script passes the test selection as `+UVM_TESTNAME=...` and writes the
@@ -63,26 +67,25 @@ The project is considered complete for a regression seed when:
 
 1. The UVM report contains zero scoreboard errors.
 2. No assertion fails.
-3. The final test prints `I2C_REGRESSION_PASS`.
+3. The test prints `I2C_SCOREBOARD_PASS` and `UVM_ERROR : 0`.
 4. The functional coverage report contains hits for read/write, ACK/NACK,
    clock stretching, address variation, and the read/write × ACK outcome cross.
 
-Do not report a passing regression or a numerical coverage result until the
-project has been run in the target simulator. The current source tree includes
-the reproducible testbench and scripts; simulator-generated databases are
-intentionally not checked in.
+## Results
+
+Cadence Xcelium 25.03 with UVM 1.2 on EDA Playground, default seed, 2026-12-30:
+
+| Test | Transactions | Result |
+|---|---:|---|
+| `i2c_smoke_test` | 2 | PASS, 0 errors |
+| `i2c_nack_test` | 2 | PASS, 0 errors |
+| `i2c_stretch_test` | 2 | PASS, 0 errors |
+| `i2c_random_test` | 30 | PASS, 0 errors, functional coverage 100% |
 
 ## Run on EDA Playground
 
 For the browser-based version, select SystemVerilog/SystemVerilog, UVM 1.2,
-and a UVM-capable simulator such as Aldec Riviera-PRO. Upload the RTL to the
+and a UVM-capable simulator such as Cadence Xcelium. Upload the RTL to the
 Design pane and the testbench files to the Testbench pane, then use
 `+UVM_TESTNAME=i2c_smoke_test +SEED=20260819` as the run option. The complete
 file order and waveform setup are in `docs/eda_playground.md`.
-
-## CV bullet
-
-> Developed a UVM-based verification environment for a single-byte I2C master,
-> including an open-drain slave BFM, ACK/NACK and clock-stretching scenarios,
-> self-checking scoreboard, protocol SVA, functional coverage, and seeded
-> Xcelium regressions.

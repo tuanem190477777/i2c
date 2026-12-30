@@ -6,16 +6,16 @@ TEST ?= smoke
 .PHONY: smoke nack stretch random check clean
 
 smoke:
-	./scripts/run_xrun.sh smoke SEED=$(SEED)
+	bash scripts/run_xrun.sh smoke SEED=$(SEED)
 
 nack:
-	./scripts/run_xrun.sh nack SEED=$(SEED)
+	bash scripts/run_xrun.sh nack SEED=$(SEED)
 
 stretch:
-	./scripts/run_xrun.sh stretch SEED=$(SEED)
+	bash scripts/run_xrun.sh stretch SEED=$(SEED)
 
 random:
-	./scripts/run_xrun.sh random SEED=$(SEED)
+	bash scripts/run_xrun.sh random SEED=$(SEED)
 
 check:
 	python3 tests/check_project.py

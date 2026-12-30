@@ -1,7 +1,13 @@
-+incdir+tb
++incdir+tb/agent
++incdir+tb/sequences
++incdir+tb/env
++incdir+tb/tests
 rtl/i2c_master.sv
 tb/i2c_if.sv
 tb/i2c_slave_bfm.sv
 tb/i2c_sva.sv
-tb/i2c_pkg.sv
+tb/agent/i2c_agent_pkg.sv
+tb/sequences/i2c_seq_pkg.sv
+tb/env/i2c_env_pkg.sv
+tb/tests/i2c_test_pkg.sv
 tb/i2c_master_tb.sv
